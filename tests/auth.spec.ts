@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 
 // Ajusta la ruta a donde vive este componente en tu app
 const AUTH_URL = '/login';
+const USER = process.env['User'] ?? '';
+const PASSWORD = process.env['Password'] ?? '';
 
 test.describe('Pantalla de acceso', () => {
   test.beforeEach(async ({ page }) => {
@@ -75,8 +77,8 @@ test.describe('Pantalla de acceso', () => {
     });
 
     test('login correcto redirige fuera de la pantalla de acceso', async ({ page }) => {
-      await page.getByLabel('Correo electrónico').fill('ds8039489@gmail.com');
-      await page.getByLabel('Contraseña').fill('Maria123#');
+      await page.getByLabel('Correo electrónico').fill(USER);
+      await page.getByLabel('Contraseña').fill(PASSWORD);
       await page.getByRole('button', { name: /Iniciar sesión/ }).click();
 
       await expect(page).not.toHaveURL(/\/auth/);
