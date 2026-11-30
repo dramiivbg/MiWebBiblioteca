@@ -1,8 +1,8 @@
 /// <reference types="node" />
 import { test, expect, type Page } from '@playwright/test';
-
+const API_BASE = process.env['API_BASE'] ?? '';
 const AUTH_URL = '/login'; // ajusta a tu ruta real
-const FORGOT_API = 'http://localhost:5000/api/auth/forgot-password'; // ajusta a tu endpoint
+const FORGOT_API = API_BASE + '/auth/forgot-password'; // ajusta a tu endpoint
 const USER = process.env['User'] ?? '';
 
 const forgotEmail = (page: Page) => page.locator('#forgot-email');
