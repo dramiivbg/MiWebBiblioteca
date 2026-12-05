@@ -1,9 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, apiUrl } from './fixtures';
 
 // Ajusta la ruta a donde vive este componente en tu app
 const AUTH_URL = '/login';
-const USER = process.env['User'] ?? '';
-const PASSWORD = process.env['Password'] ?? '';
+const USER = process.env['User'] ?? 'reader@example.com';
+const PASSWORD = process.env['Password'] ?? 'secreto123';
 
 test.describe('Pantalla de acceso', () => {
   test.beforeEach(async ({ page }) => {
@@ -85,6 +85,14 @@ test.describe('Pantalla de acceso', () => {
     });
 
     test('credenciales incorrectas muestran una alerta', async ({ page }) => {
+      await page.route(apiUrl('/auth/login'), (route) =>
+        route.fulfill({
+          status: 401,
+          contentType: 'application/json',
+          body: JSON.stringify({ message: 'Credenciales inválidas.' }),
+        }),
+      );
+
       await page.getByLabel('Correo electrónico').fill('user@example.com');
       await page.getByLabel('Contraseña').fill('clave-equivocada');
       await page.getByRole('button', { name: /Iniciar sesión/ }).click();

@@ -1,9 +1,9 @@
 /// <reference types="node" />
-import { test, expect, type Page } from '@playwright/test';
-const API_BASE = process.env['API_BASE'] ?? '';
+import { test, expect, apiUrl } from './fixtures';
+import type { Page } from '@playwright/test';
 const AUTH_URL = '/login'; // ajusta a tu ruta real
-const FORGOT_API = API_BASE + '/auth/forgot-password'; // ajusta a tu endpoint
-const USER = process.env['User'] ?? '';
+const FORGOT_API = apiUrl('/auth/forgot-password'); // ajusta a tu endpoint
+const USER = process.env['User'] ?? 'reader@example.com';
 
 const forgotEmail = (page: Page) => page.locator('#forgot-email');
 

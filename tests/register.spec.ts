@@ -1,9 +1,9 @@
 /// <reference types="node" />
-import { test, expect, Page } from '@playwright/test';
-const API_BASE = process.env['API_BASE'] ?? '';
+import { test, expect, apiUrl } from './fixtures';
+import type { Page } from '@playwright/test';
 
 const AUTH_URL = '/auth';                        // ajusta a tu ruta real
-const REGISTER_API = API_BASE + '/auth/register';   // ajusta a tu endpoint
+const REGISTER_API = apiUrl('/auth/register');   // ajusta a tu endpoint
 
 const datosValidos = {
   fullName: 'Ana Pérez',
