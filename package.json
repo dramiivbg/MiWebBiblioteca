@@ -6,7 +6,8 @@
     "start": "node scripts/ng-with-env.mjs serve",
     "build": "node scripts/ng-with-env.mjs build",
     "watch": "node scripts/ng-with-env.mjs build --watch --configuration development",
-    "test": "node scripts/ng-with-env.mjs test"
+    "test": "node scripts/ng-with-env.mjs test",
+    "test:ci": "node scripts/ng-with-env.mjs test --watch=false"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
