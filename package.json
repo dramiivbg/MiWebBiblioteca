@@ -7,7 +7,8 @@
     "build": "node scripts/ng-with-env.mjs build",
     "watch": "node scripts/ng-with-env.mjs build --watch --configuration development",
     "test": "node scripts/ng-with-env.mjs test",
-    "test:ci": "node scripts/ng-with-env.mjs test --watch=false"
+    "test:ci": "node scripts/ng-with-env.mjs test --watch=false",
+    "test:e2e": "playwright test --project=chromium"
   },
   "private": true,
   "packageManager": "npm@11.20.0",

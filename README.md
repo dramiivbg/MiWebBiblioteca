@@ -46,13 +46,15 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+The Playwright tests start the Angular development server automatically. Set `User` and
+`Password` in the ignored `.env` file to run the library reservation flow:
 
 ```bash
-ng e2e
+npm run test:e2e
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The library test intercepts the authentication and library API requests in the browser. The
+reservation is stored only in the test's in-memory mock; it is not sent to the real API.
 
 ## Additional Resources
 
